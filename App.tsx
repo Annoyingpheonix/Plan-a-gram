@@ -277,7 +277,7 @@ const AppContent: React.FC = () => {
 
         {/* Mobile Header & Menu Overlay */}
         <div className="md:hidden fixed top-0 left-0 w-full z-50">
-          <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 p-4 flex justify-between items-center shadow-sm transition-colors">
+          <div className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 p-4 flex justify-between items-center shadow-sm transition-colors">
               <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
                       <img src={activeBrand.logoUrl} alt={activeBrand.name} className="w-full h-full object-cover"/>
@@ -298,7 +298,7 @@ const AppContent: React.FC = () => {
           </div>
 
           {isMobileMenuOpen && (
-              <div className="absolute top-full left-0 w-full bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 shadow-xl p-4 flex flex-col gap-2 transition-colors max-h-[80vh] overflow-y-auto">
+              <div className="absolute top-full left-0 w-full bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border-b border-gray-200 dark:border-gray-800 shadow-2xl p-4 flex flex-col gap-2 transition-all animate-fadeIn max-h-[85vh] overflow-y-auto border-t border-gray-100 dark:border-gray-800">
                   <div className="mb-4">
                       <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 px-2">Switch Brand</div>
                       <div className="flex gap-2 overflow-x-auto pb-2">

@@ -477,7 +477,7 @@ export const VisualPlanner: React.FC<VisualPlannerProps> = ({ posts, setPosts, b
     const files = event.target.files;
     if (files && files.length > 0) {
       const newPosts: PlannerPost[] = [];
-      Array.from(files).forEach((file, index) => {
+      Array.from(files).forEach((file: File, index) => {
           const imageUrl = URL.createObjectURL(file);
           const isVideo = file.type.startsWith('video/');
           newPosts.push({
@@ -500,7 +500,7 @@ export const VisualPlanner: React.FC<VisualPlannerProps> = ({ posts, setPosts, b
       const files = event.target.files;
       if (files && files.length > 0) {
           const newMediaItems: MediaItem[] = [];
-          Array.from(files).forEach(file => {
+          Array.from(files).forEach((file: File) => {
              const url = URL.createObjectURL(file);
              const type = file.type.startsWith('video/') ? 'video' : 'image';
              newMediaItems.push({ url, type });
@@ -548,9 +548,9 @@ export const VisualPlanner: React.FC<VisualPlannerProps> = ({ posts, setPosts, b
       {/* Edit Modal (Existing code) */}
       {selectedPost && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-5xl overflow-hidden flex flex-col h-[85vh] md:h-[800px] max-h-screen animate-scaleIn">
+          <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-5xl overflow-hidden flex flex-col h-[90vh] md:h-[800px] max-h-screen animate-scaleIn">
             {/* Header */}
-            <div className="p-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center bg-white dark:bg-gray-900 z-10">
+            <div className="p-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center bg-white dark:bg-gray-900 z-10 shrink-0">
               <h3 className="font-bold text-gray-800 dark:text-white flex items-center gap-2 text-lg">
                 <FileText className="w-5 h-5 text-pink-500" />
                 Post Details
@@ -573,9 +573,9 @@ export const VisualPlanner: React.FC<VisualPlannerProps> = ({ posts, setPosts, b
             <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
                 
                 {/* LEFT: Media Section */}
-                <div className="flex-1 bg-gray-50 dark:bg-black/50 p-6 flex flex-col gap-6 overflow-y-auto">
+                <div className="w-full md:flex-1 bg-gray-50 dark:bg-black/50 p-4 md:p-6 flex flex-col gap-4 md:gap-6 overflow-y-auto">
                     {/* Main Preview Area */}
-                    <div className="flex-1 min-h-[300px] flex items-center justify-center bg-gray-200 dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-300 dark:border-gray-700 relative shadow-inner">
+                    <div className="aspect-square md:aspect-auto md:flex-1 min-h-[250px] md:min-h-[300px] flex items-center justify-center bg-gray-200 dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-300 dark:border-gray-700 relative shadow-inner">
                         {carouselMedia[activeSlideIndex] ? (
                             carouselMedia[activeSlideIndex].type === 'video' ? (
                                 <video 
@@ -621,7 +621,7 @@ export const VisualPlanner: React.FC<VisualPlannerProps> = ({ posts, setPosts, b
                              </button>
                         </div>
                         
-                        <div className="flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar min-h-[90px]">
+                        <div className="flex items-center gap-2 overflow-x-auto pb-3 custom-scrollbar min-h-[100px]">
                             <DndContext 
                                 sensors={carouselSensors} 
                                 collisionDetection={closestCenter} 
@@ -740,22 +740,31 @@ export const VisualPlanner: React.FC<VisualPlannerProps> = ({ posts, setPosts, b
             absolute bottom-4 left-4 right-4 z-40 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-2xl shadow-2xl p-3 flex justify-between items-center transition-all duration-300 transform
             ${selectedPostIds.size > 0 ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 pointer-events-none'}
         `}>
-            <div className="flex items-center gap-3 px-2">
-                <div className="bg-pink-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">
+            <div className="flex items-center gap-2 sm:gap-3 px-1 sm:px-2">
+                <div className="bg-pink-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-bold shrink-0">
                     {selectedPostIds.size}
                 </div>
-                <span className="text-sm font-semibold">Selected</span>
+                <div className="flex flex-col">
+                    <span className="text-xs sm:text-sm font-bold leading-none">Selected</span>
+                    <button 
+                        onClick={() => setSelectedPostIds(new Set())}
+                        className="text-[10px] text-gray-400 hover:text-white underline text-left mt-0.5"
+                    >
+                        Clear
+                    </button>
+                </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
                 <button 
                     onClick={handleBulkDelete}
-                    className="p-2 hover:bg-gray-800 dark:hover:bg-gray-100 rounded-lg transition-colors text-red-400 dark:text-red-600"
+                    className="p-2 hover:bg-white/10 rounded-lg transition-colors text-red-100/80 hover:text-white"
+                    title="Delete"
                 >
-                    <Trash2 className="w-5 h-5" />
+                    <Trash2 className="w-4 h-4" />
                 </button>
                 <button 
                     onClick={() => setShowBulkSchedule(true)}
-                    className="px-4 py-1.5 bg-pink-500 hover:bg-pink-600 text-white rounded-lg text-sm font-bold transition-colors"
+                    className="px-3 sm:px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors shadow-lg shadow-pink-500/20"
                 >
                     Schedule
                 </button>

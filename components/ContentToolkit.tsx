@@ -50,11 +50,7 @@ export const ContentToolkit: React.FC<ContentToolkitProps> = ({ savedItems, setS
         For each idea, specify the format (Reel/Carousel) and the "Hook" text to put on the cover.`;
         break;
       case 'hashtags':
-        prompt = `Generate 3 sets of hashtags for a post about "${topic}" in the ${niche} niche.
-        Set 1: High volume (Broad).
-        Set 2: Mid volume (Niche specific).
-        Set 3: A mix of both (Recommended).
-        Format them as list of tags.`;
+        prompt = `Generate a set of trending, niche-specific hashtags for the ${niche} niche based on the following post caption:\n\n"${topic}"\n\nProvide a mix of broad, niche-specific, and highly targeted hashtags. Format them as a clean list of tags separated by spaces.`;
         break;
     }
 
@@ -225,13 +221,13 @@ export const ContentToolkit: React.FC<ContentToolkitProps> = ({ savedItems, setS
                     {activeTool !== 'bio' && (
                     <div>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        Topic / What is the post about?
+                        {activeTool === 'hashtags' ? 'Your Post Caption' : 'Topic / What is the post about?'}
                         </label>
                         <textarea
                         value={topic}
                         onChange={(e) => setTopic(e.target.value)}
-                        placeholder="e.g. 5 tips for better sleep, My morning routine, Launching a new product..."
-                        rows={2}
+                        placeholder={activeTool === 'hashtags' ? "Paste your post caption here..." : "e.g. 5 tips for better sleep, My morning routine, Launching a new product..."}
+                        rows={activeTool === 'hashtags' ? 4 : 2}
                         className="w-full px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-pink-500 focus:border-transparent outline-none transition-all resize-none placeholder:text-gray-400 dark:placeholder:text-gray-600"
                         />
                     </div>

@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Plan-a-gram",
+  "version": "1.0.0",
+  "description": "An all-in-one comprehensive suite for Instagram marketing success.",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Open Plan-a-gram"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.googleapis.com/*"
+  ]
+}

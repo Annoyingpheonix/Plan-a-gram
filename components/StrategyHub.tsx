@@ -288,7 +288,7 @@ export const StrategyHub: React.FC<StrategyHubProps> = ({ brand, onUpdateBrand }
                 </div>
 
                 {/* Result Section */}
-                <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col h-full min-h-[500px] overflow-hidden relative">
+                <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col h-full min-h-[300px] lg:min-h-[500px] overflow-hidden relative">
                      {generatedStrategy ? (
                          <div className="flex-1 flex flex-col h-full animate-fadeIn">
                             <div className="p-4 border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 flex justify-between items-center sticky top-0">

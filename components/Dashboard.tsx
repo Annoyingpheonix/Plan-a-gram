@@ -231,7 +231,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, brand, onConnect, on
                             <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
                                 Manually update your key performance indicators to track your growth accurately.
                             </p>
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Followers</label>
                                     <input 
@@ -385,25 +385,21 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, brand, onConnect, on
       {/* KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-        { label: 'Total Followers', value: brandMetrics.followers, icon: Users, color: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-900/20' },
-        { label: 'Accounts Reached', value: brandMetrics.reach, icon: Eye, color: 'text-green-500', bg: 'bg-green-50 dark:bg-green-900/20' },
-        { label: 'Engagement Rate', value: brandMetrics.engagement + '%', icon: Activity, color: 'text-purple-500', bg: 'bg-purple-50 dark:bg-purple-900/20' },
+        { label: 'Followers', value: brandMetrics.followers, icon: Users, color: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-900/20' },
+        { label: 'Reached', value: brandMetrics.reach, icon: Eye, color: 'text-green-500', bg: 'bg-green-50 dark:bg-green-900/20' },
+        { label: 'Engagement', value: brandMetrics.engagement + '%', icon: Activity, color: 'text-purple-500', bg: 'bg-purple-50 dark:bg-purple-900/20' },
         { label: 'Impressions', value: brandMetrics.impressions, icon: Heart, color: 'text-pink-500', bg: 'bg-pink-50 dark:bg-pink-900/20' },
         ].map((stat, i) => (
-        <div key={i} className="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover:border-pink-100 dark:hover:border-pink-900/30 transition-all">
-            <div className="flex justify-between items-start mb-4">
-            <div className={`p-2 rounded-xl ${stat.bg}`}>
+        <div key={i} className="bg-white dark:bg-gray-900 p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover:border-pink-100 dark:hover:border-pink-900/30 transition-all flex md:flex-col items-center md:items-start gap-4">
+            <div className={`p-2 rounded-xl ${stat.bg} shrink-0`}>
                 <stat.icon className={`w-5 h-5 ${stat.color}`} />
             </div>
-            <div className={`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400`}>
-                <ArrowUpRight className="w-3 h-3" />
-                <span className="hidden sm:inline">Active</span>
+            <div className="flex-1">
+                <div className="text-xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-0 sm:mb-1 tracking-tight">
+                    {typeof stat.value === 'number' ? formatNumber(stat.value) : stat.value}
+                </div>
+                <div className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium">{stat.label}</div>
             </div>
-            </div>
-            <div className="text-3xl font-bold text-gray-900 dark:text-white mb-1 tracking-tight">
-                {typeof stat.value === 'number' ? formatNumber(stat.value) : stat.value}
-            </div>
-            <div className="text-sm text-gray-500 dark:text-gray-400">{stat.label}</div>
         </div>
         ))}
       </div>
@@ -430,7 +426,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, brand, onConnect, on
                 </button>
             </div>
         </div>
-        <div className="h-[300px] w-full flex items-center justify-center">
+        <div className="h-[250px] sm:h-[300px] w-full flex items-center justify-center">
             {loadingCharts ? (
                 <div className="flex flex-col items-center gap-2 text-gray-400">
                     <Loader2 className="w-8 h-8 animate-spin text-pink-500" />
